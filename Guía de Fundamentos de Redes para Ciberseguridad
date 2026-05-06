@@ -1,0 +1,59 @@
+Fundamentos de Redes para Ciberseguridad
+
+Introducción
+
+En este documento resumo los conceptos base de redes que todo Analista SOC debe dominar para entender cómo viaja la información y cómo protegerla.
+
+1. La Dirección IP: El Identificador Digital
+
+¿Qué es?: En pocas palabras es como la direccion de tu casa pero representada por numeros.
+
+Pública vs. Privada: Para entenderlo brevemente la publica es la IP que todos ven, como el nombre de un hotel, mientras que la privada es como el numero del cuarto en que te quedas, es la IP que tiene tu pc, o cel, etc.
+
+IPv4 vs. IPv6: la IPv4 se acabo como tal, ya que no pueden hacer nuevas para los nuevos dispositivos, por eso existe la IPv6 que es el futuro, no obstante casi en su mayoria son v4 ya que en general pasar de v4 a v6 suele ser costoso para muchas empresas.
+
+2. DNS: El Directorio de Internet
+
+Concepto: es como el traductor de paginas web, si tu le preguntas a tu navegador por google.com como ejemplo, tu navegador le pregunta al DNS que IP es google.com y este le responde con la IP para poder comunicarse.
+
+Importancia en SOC: siempre debemos vigilar los nombres ya que muchos hackers suelen usar nombres similares de paginas web para poder obtener informacion a travez de la confucion.
+
+3. Protocolos Web: HTTP vs. HTTPS
+HTTP: Es como enviar informacion por medio de cartas, es decir que todas las personas que la toquen pueden leerla, lo cual llega a ser muy usado por los hackers.
+
+HTTPS: Aqui es mas lento pero mucho mas seguro, olvida la carta, aqui envias una caja fuerte la cual solo tu y el destinatario poseen la llave, los demas solo veran letras cifradas.
+
+El Candado: es para no enredarse con nombres tecnicos, es como si tu navegador le preguntara a una pagina por su certificado, una vez comprovado que la pagina si es real, ambos hablaran de forma encriptada, suele usarse mucho en correos y al ingresar a un banco.
+
+4. Puertos: Las Puertas del Servidor
+
+Concepto: Para hacerlo simple son como las puertas que dividen las distintas tareas, como enviar correos, ver contraseñas, permitir archivos, etc.
+
+Puertos clave para monitorear:
+
+80/443: Tráfico Web.
+
+22: SSH (Control remoto).
+
+53: DNS.
+
+5. Arquitectura y Módulos de Red
+Para no tener un caos, las redes se dividen en compartimentos (Segmentación) para hacerlo mas sencillo de entender usare una analogia como la de un aeropuerto:
+
+Módulo de Acceso: La sala de espera del aeropuerto, aqui es donde el caos puede generar vulnerabilidades, como la de una ip (persona) tratando de entrar a un citio restringido.
+
+Módulo de Servidores: La torre de control, es la zona mas importante si algo falla todo se detiene, en red son las bases de datos con los nombres de los clientes y el dinero de la empresa.
+
+DMZ (Zona Desmilitarizada): Aduanas, es como la zona donde las persenoas pueden ver el interior del aeropuerto pero siendo vigilados para que no hagan nada raro.
+
+Módulo de Gestión: Los túneles secretos de mantenimiento, reitero en secretos, ya que son los puertos mas vigilados ya que cualquiera sin autorizacion los llegara a descubrir, comprometeria toda las funciones.
+
+Herramientas para practicar
+
+Comandos básicos que utilizo para investigar estas redes:
+
+ipconfig: Para ver mi red local.
+
+nslookup: Para consultar el DNS.
+
+Wireshark: Para ver el tráfico real "bajo el microscopio".
